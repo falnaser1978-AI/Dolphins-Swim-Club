@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AlertCircleIcon, CreditCardIcon, LandmarkIcon, LockIcon } from "lucide-react"
+import { AlertCircleIcon, CreditCardIcon, LandmarkIcon, LockIcon, LogInIcon, UserRoundCheckIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -16,6 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Spinner } from "@/components/ui/spinner"
 import { CtaBar, Question, Screen } from "@/components/shell"
 import { useT } from "@/lib/i18n"
+import { useAuth } from "@/lib/auth"
 import { AREAS } from "@/lib/data"
 import { money } from "@/lib/format"
 import { missing, prices, type Booking } from "@/lib/booking"
@@ -27,9 +29,10 @@ const optionCard =
 
 export function PayScreen({ b, set, go }: ScreenProps) {
   const { t } = useT()
+  const { user, openSignIn } = useAuth()
   const [paying, setPaying] = React.useState(false)
   const [failed, setFailed] = React.useState(false)
-  const hint = missing(b, 4, t)
+  const hint = user ? missing(b, 4, t) : t.auth.hintSignIn
   const total = prices(b).total
   const p = b.parent
   const pay = b.payment
@@ -61,6 +64,26 @@ export function PayScreen({ b, set, go }: ScreenProps) {
   return (
     <>
       <Screen className="gap-6">
+        {user ? (
+          <Item variant="outline" className="min-h-14 border-success-border bg-success-bg">
+            <ItemMedia variant="icon" className="text-success">
+              <UserRoundCheckIcon />
+            </ItemMedia>
+            <ItemContent>
+              <ItemDescription className="text-base text-success">{t.auth.signedInAs}</ItemDescription>
+              <ItemTitle className="text-[17px] font-semibold text-success">
+                {user.name} · <span dir="ltr">+965 {user.mobile}</span>
+              </ItemTitle>
+            </ItemContent>
+          </Item>
+        ) : (
+          <Alert>
+            <LogInIcon className="flip-rtl" />
+            <AlertTitle className="text-base">{t.auth.payTitle}</AlertTitle>
+            <AlertDescription>{t.auth.paySub}</AlertDescription>
+          </Alert>
+        )}
+
         <Card className="shadow-hair">
           <CardHeader>
             <CardTitle className="text-[20px] font-semibold tracking-[-0.015em]">{t.pay.whoQ}</CardTitle>
@@ -240,6 +263,11 @@ export function PayScreen({ b, set, go }: ScreenProps) {
       </Screen>
 
       <CtaBar hint={paying ? null : hint}>
+        {!user ? (
+          <Button size="lg" className="w-full" onClick={openSignIn}>
+            <LogInIcon className="flip-rtl" data-icon="inline-start" /> {t.auth.signIn}
+          </Button>
+        ) : (
         <Button size="lg" className="w-full" disabled={!!hint || paying} onClick={submit} aria-busy={paying}>
           {paying ? (
             <>
@@ -251,6 +279,7 @@ export function PayScreen({ b, set, go }: ScreenProps) {
             </>
           )}
         </Button>
+        )}
       </CtaBar>
     </>
   )

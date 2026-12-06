@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowLeftIcon, MenuIcon, PhoneIcon, RotateCcwIcon } from "lucide-react"
+import { ArrowLeftIcon, LogInIcon, LogOutIcon, MenuIcon, PhoneIcon, RotateCcwIcon, UserRoundIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/menubar"
 import { useTheme } from "@/components/theme-provider"
 import { useT } from "@/lib/i18n"
+import { useAuth } from "@/lib/auth"
 import type { Lang } from "@/lib/data"
 
 export function WaveMark({ className }: { className?: string }) {
@@ -40,6 +41,7 @@ export function AppHeader({
 }) {
   const { t, lang, setLang } = useT()
   const { theme, setTheme } = useTheme()
+  const { user, openSignIn, signOut } = useAuth()
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-background/95 px-3 backdrop-blur">
       {onBack ? (
@@ -74,6 +76,24 @@ export function AppHeader({
             <MenuIcon className="size-6" />
           </MenubarTrigger>
           <MenubarContent align="end" className="min-w-64">
+            {user ? (
+              <>
+                <MenubarLabel>{t.auth.signedInAs}</MenubarLabel>
+                <div className="flex min-h-12 items-center gap-2 px-2 text-base">
+                  <UserRoundIcon className="size-4 shrink-0 text-muted-foreground" />
+                  <span className="min-w-0 truncate font-semibold">{user.name}</span>
+                  <span dir="ltr" className="ms-auto shrink-0 text-muted-foreground">+965 {user.mobile}</span>
+                </div>
+                <MenubarItem className="min-h-12" variant="destructive" onSelect={signOut}>
+                  <LogOutIcon className="flip-rtl" /> {t.auth.logout}
+                </MenubarItem>
+              </>
+            ) : (
+              <MenubarItem className="min-h-12 font-semibold" onSelect={openSignIn}>
+                <LogInIcon className="flip-rtl" /> {t.auth.signIn}
+              </MenubarItem>
+            )}
+            <MenubarSeparator />
             <MenubarLabel>{t.menu.display}</MenubarLabel>
             <MenubarRadioGroup value={theme} onValueChange={(v) => setTheme(v as "light" | "dark" | "system")}>
               <MenubarRadioItem value="light" className="min-h-12">{t.menu.light}</MenubarRadioItem>
