@@ -1,0 +1,110 @@
+[
+ {
+  "name": "Alert",
+  "height": 520,
+  "group": "Feedback",
+  "summary": "Inline messages in the flow, `radius`, 16px text, an icon at the start."
+ },
+ {
+  "name": "Badge",
+  "height": 80,
+  "group": "Feedback",
+  "summary": "30px status label, `radius-sm`, 16px/600."
+ },
+ {
+  "name": "Button",
+  "height": 300,
+  "group": "Actions",
+  "summary": "The one filled, full-width primary action on a screen: it moves the parent to the next step. Exactly one per screen, in the sticky `.cta` bar at the bottom."
+ },
+ {
+  "name": "Chip",
+  "height": 150,
+  "group": "Selection",
+  "summary": "Small 48px toggle or outline action that wraps in a row (`.mini`) or scrolls horizontally (`.scroller`). Used for health-note tags, school grades and quick actions."
+ },
+ {
+  "name": "Cover",
+  "height": 288,
+  "group": "Cover",
+  "summary": ""
+ },
+ {
+  "name": "Footer",
+  "height": 330,
+  "group": "Content",
+  "summary": "Home-screen contact block on the dark `footer` ground (dark in both themes): logo with the dark-theme wave colour, then `.frow` rows \u2014 phone (a 48px tap target link, LTR), opening hours, address \u2014 each with a `footer-muted` icon and label."
+ },
+ {
+  "name": "Hero",
+  "height": 500,
+  "group": "Content",
+  "summary": "The home screen's picture: a 468px photo (`radius-xl`) with a bottom scrim, an age `.tag`, a 40px `hero-display` headline in `on-photo`, and a frosted `.glass` panel with social proof (avatar stack + \"300+ families\"). One per app; every other screen uses no imagery but the flow itself."
+ },
+ {
+  "name": "IconButton",
+  "height": 96,
+  "group": "Actions",
+  "summary": "Square 48px icon-only buttons. Always carry an `aria-label`."
+ },
+ {
+  "name": "Input",
+  "height": 470,
+  "group": "Forms",
+  "summary": "Ask a question, don't label a field. A `.q` question (20px, 600) above a 56px `.big` input; optional `.qhelp` line under the question."
+ },
+ {
+  "name": "OptionCard",
+  "height": 260,
+  "group": "Selection",
+  "summary": "A radio-group row: one choice from a short list (season period, swim group). 64px min, `card`, `border`, `radius`."
+ },
+ {
+  "name": "OutlineButton",
+  "height": 380,
+  "group": "Actions",
+  "summary": "Secondary actions: everything that isn't the screen's primary. Background fill, `input` border, `shadow`, `radius-md`."
+ },
+ {
+  "name": "SeasonCard",
+  "height": 440,
+  "group": "Selection",
+  "summary": "A 190px photo card for each season on the Browse step. Photo from the Photography assets, darkened by a bottom scrim so `on-photo` text reads; a `.tag` badge (season name) top-start."
+ },
+ {
+  "name": "ShiftCard",
+  "height": 150,
+  "group": "Selection",
+  "summary": "Three equal tiles in a grid (`.shifts`) for picking a time slot: name, days, time."
+ },
+ {
+  "name": "Skeleton",
+  "height": 260,
+  "group": "Feedback",
+  "summary": "Loading placeholder shaped like the card it replaces (here a season card): `muted` bones on `card`, pulsing at 1.8s. After ~2s add a `.loadline` with a spinner and a sentence (\"Finding your seasons\u2026\") so a slow network doesn't feel broken. Pulsing stops under `prefers-reduced-motion`."
+ },
+ {
+  "name": "StepBar",
+  "height": 230,
+  "group": "Navigation",
+  "summary": "The header of every flow screen: back button, screen title, language switch, then five numbered steps \u2014 Browse, Pick, Enroll, Discount, Pay."
+ },
+ {
+  "name": "SuccessMark",
+  "height": 280,
+  "group": "Feedback",
+  "summary": "The confirmation moment: a 112px `success` disc with a 64px check and a 12px `success-bg` halo, popping in (`cubic-bezier(.2,1.4,.4,1)`, .5s). Followed by a `page-title` headline and a `.paid` pill with the amount."
+ },
+ {
+  "name": "SummaryRow",
+  "height": 230,
+  "group": "Content",
+  "summary": "Review row on the Discount and Success steps: an initial `.avatar` (42px, `muted`), name, class lines in muted, price in `foreground` 600, and an `.edit` button at the end."
+ },
+ {
+  "name": "Totals",
+  "height": 330,
+  "group": "Content",
+  "summary": "The money summary. `.totals` card with `.tl` lines: subtotal, a green `.disc-line` with a `.badge` rate, then `.tl.grand` with a 36px `total-figure`."
+ }
+]

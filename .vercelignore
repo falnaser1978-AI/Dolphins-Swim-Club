@@ -1,0 +1,6 @@
+.claude
+.DS_Store
+.env*
+.vercel
+app/node_modules
+app/dist

@@ -1,0 +1,215 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Icons": {
+      "files": {
+        "alert.svg": {
+          "blob": "d38b481817e6a14b6db9c135d5d40127",
+          "name": "alert.svg",
+          "size": 249,
+          "type": "image/svg+xml"
+        },
+        "arrow.svg": {
+          "blob": "a20cdaad44e06557cce6e5bbfee97f39",
+          "name": "arrow.svg",
+          "size": 216,
+          "type": "image/svg+xml"
+        },
+        "back.svg": {
+          "blob": "ba862a2738019065ad8ed60f9c6c9e9e",
+          "name": "back.svg",
+          "size": 218,
+          "type": "image/svg+xml"
+        },
+        "bell.svg": {
+          "blob": "5f9540c0a845bad813dfed41ee709bb6",
+          "name": "bell.svg",
+          "size": 278,
+          "type": "image/svg+xml"
+        },
+        "calendar.svg": {
+          "blob": "713de11daa546ab45e5eed5653850b55",
+          "name": "calendar.svg",
+          "size": 265,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "blob": "18a16e4b3b93260ec5e2faef136d9c31",
+          "name": "check.svg",
+          "size": 219,
+          "type": "image/svg+xml"
+        },
+        "clock.svg": {
+          "blob": "08e0599f5f1d3a9bf6d3ff56b05114ea",
+          "name": "clock.svg",
+          "size": 237,
+          "type": "image/svg+xml"
+        },
+        "gift.svg": {
+          "blob": "95450b9dd8d8baa98a32e3d1bfb1c821",
+          "name": "gift.svg",
+          "size": 315,
+          "type": "image/svg+xml"
+        },
+        "group.svg": {
+          "blob": "f3f3b39f94cc4fb568da64aaaac2ece4",
+          "name": "group.svg",
+          "size": 314,
+          "type": "image/svg+xml"
+        },
+        "lock.svg": {
+          "blob": "8be2b1d74b5d4f957f79564bcb0dcff0",
+          "name": "lock.svg",
+          "size": 268,
+          "type": "image/svg+xml"
+        },
+        "medal.svg": {
+          "blob": "6b83ec2e7617a984404bb78b8d970b79",
+          "name": "medal.svg",
+          "size": 255,
+          "type": "image/svg+xml"
+        },
+        "message.svg": {
+          "blob": "8e6e123dbd5bb1abd48f82b1d4acb040",
+          "name": "message.svg",
+          "size": 256,
+          "type": "image/svg+xml"
+        },
+        "phone.svg": {
+          "blob": "a175c66b36b3fee10a74911c6516e51b",
+          "name": "phone.svg",
+          "size": 438,
+          "type": "image/svg+xml"
+        },
+        "pin.svg": {
+          "blob": "6dab34d16897ffac63bec5b657646479",
+          "name": "pin.svg",
+          "size": 287,
+          "type": "image/svg+xml"
+        },
+        "plus.svg": {
+          "blob": "a92a11e2ace2947bb2eed24a53fdc412",
+          "name": "plus.svg",
+          "size": 213,
+          "type": "image/svg+xml"
+        },
+        "swap.svg": {
+          "blob": "4fb413eea36cda6061594490a5b2b12c",
+          "name": "swap.svg",
+          "size": 219,
+          "type": "image/svg+xml"
+        },
+        "x.svg": {
+          "blob": "3b7556b9b88cb6c5ae435a1369afc552",
+          "name": "x.svg",
+          "size": 217,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Icons",
+      "order": [
+        "back.svg",
+        "arrow.svg",
+        "check.svg",
+        "x.svg",
+        "plus.svg",
+        "bell.svg",
+        "clock.svg",
+        "phone.svg",
+        "pin.svg",
+        "medal.svg",
+        "group.svg",
+        "gift.svg",
+        "lock.svg",
+        "message.svg",
+        "calendar.svg",
+        "alert.svg",
+        "swap.svg"
+      ],
+      "tile": "xs"
+    },
+    "Logos": {
+      "files": {
+        "wave-mark-dark.svg": {
+          "blob": "a4e5a97c9b9c507c0456db3fd98fadb9",
+          "name": "wave-mark-dark.svg",
+          "size": 366,
+          "type": "image/svg+xml"
+        },
+        "wave-mark.svg": {
+          "blob": "3ab15bd4aac68d99ead8397f55c65e20",
+          "name": "wave-mark.svg",
+          "size": 366,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "wave-mark.svg",
+        "wave-mark-dark.svg"
+      ],
+      "tile": "m"
+    },
+    "Photography": {
+      "files": {
+        "butterfly.jpg": {
+          "blob": "250ab211c72131729a62946716b84a2c",
+          "name": "butterfly.jpg",
+          "size": 263511,
+          "type": "image/jpeg"
+        },
+        "comp.jpg": {
+          "blob": "2be04d18da59032aad8dc2a38478c71f",
+          "name": "comp.jpg",
+          "size": 93108,
+          "type": "image/jpeg"
+        },
+        "hero-kid.jpg": {
+          "blob": "4ae2ac35b54f68b037af1fc8a6d04967",
+          "name": "hero-kid.jpg",
+          "size": 66458,
+          "type": "image/jpeg"
+        },
+        "under.jpg": {
+          "blob": "a4485f3d38e750617167f677b6e7a62f",
+          "name": "under.jpg",
+          "size": 93043,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "Photography",
+      "order": [
+        "hero-kid.jpg",
+        "under.jpg",
+        "butterfly.jpg",
+        "comp.jpg"
+      ],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-03T16:26:10Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Logos",
+    "Icons",
+    "Photography"
+  ],
+  "lastChange": {
+    "at": "2026-12-03T16:26:10Z",
+    "by": "Claude",
+    "note": "Extracted from prototype/index.html: tokens, 17 components, icons, logo, photography.",
+    "via": "Claude Code"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "SwimClub",
+  "sections": {},
+  "title": "Swim Club Sign-up"
+}

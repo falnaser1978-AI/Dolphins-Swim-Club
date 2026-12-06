@@ -1,0 +1,56 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head><!-- local --><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;var d=new URLSearchParams(location.search).get('dir');if(d)document.documentElement.dir=d;})();</script>
+<meta charset="utf-8">
+<title>Swim Club Sign-up</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);overflow:hidden}
+  .cover{position:relative;height:288px;overflow:hidden}
+  .art{position:absolute;top:0;left:480px;width:480px;height:288px;overflow:hidden}
+  .art svg{display:block;width:480px;height:288px}
+  .brand{fill:var(--brand)}
+  .ink{fill:var(--primary)}
+  .tint{fill:var(--muted)}
+  .ok{fill:var(--success)}
+  .card{rx:var(--radius)}
+  .pill{rx:var(--radius-sm)}
+  .wave{fill:none;stroke:var(--brand);stroke-width:4;stroke-linecap:round}
+  .wave.cut{stroke:var(--background)}
+  .words{position:absolute;left:40px;bottom:40px;max-width:440px}
+  .name{margin:0;font-size:80px;line-height:.95;font-weight:700;letter-spacing:-.035em}
+  .tag{margin:8px 0 0 3px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      brand 136x232 bled off the top (the pool blue people know it by) · primary ink 216x184 bled off the right (the one dark action) · muted tint 112x96 · success 56x24 pill once (it only ever means "saved")
+  arrangement one tall brand slab with satellites, bottoms on one line space-24 above the edge, space-16 gutters
+  pattern     waves, from the logo's two wave strokes (the brand's literal motif): six wave lines at a space-24 pitch over the tint and ground, three cut into the ink block in background
+  scales      sides in space-8 multiples; gutters space-16; wave pitch space-24; corners radius (cards) and radius-sm (pill)
+-->
+<rect class="brand card" x="16" y="-16" width="136" height="248" rx="12"/>
+<rect class="tint card" x="168" y="136" width="112" height="96" rx="12"/>
+<rect class="ink card" x="296" y="48" width="200" height="184" rx="12"/>
+<rect class="ok pill" x="168" y="240" width="56" height="24" rx="8"/>
+<path class="wave" d="M176 160c10 0 10-8 20-8s10 8 20 8 10-8 20-8 10 8 20 8 10-8 20-8"/>
+<path class="wave" d="M176 184c10 0 10-8 20-8s10 8 20 8 10-8 20-8 10 8 20 8 10-8 20-8"/>
+<path class="wave" d="M176 208c10 0 10-8 20-8s10 8 20 8 10-8 20-8 10 8 20 8 10-8 20-8"/>
+<path class="wave" d="M168 88c10 0 10-8 20-8s10 8 20 8 10-8 20-8 10 8 20 8 10-8 20-8 10 8 20 8"/>
+<path class="wave" d="M184 112c10 0 10-8 20-8s10 8 20 8 10-8 20-8 10 8 20 8"/>
+<path class="wave cut" d="M320 168c12 0 12-10 24-10s12 10 24 10 12-10 24-10 12 10 24 10 12-10 24-10 12 10 24 10"/>
+<path class="wave cut" d="M320 192c12 0 12-10 24-10s12 10 24 10 12-10 24-10 12 10 24 10 12-10 24-10 12 10 24 10"/>
+<path class="wave cut" d="M320 216c12 0 12-10 24-10s12 10 24 10 12-10 24-10 12 10 24 10 12-10 24-10 12 10 24 10"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Swim Club<br>Sign-up</h1>
+<p class="tag">Calm, clear and trustworthy — a sign-up parents finish in minutes.</p>
+</div>
+</div>
+</body>
+</html>

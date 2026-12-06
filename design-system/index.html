@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swim Club Sign-up — design system</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-sans);font-size:17px;line-height:1.5;color:var(--foreground);background:var(--page)}
+  header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--background);border-bottom:1px solid var(--border)}
+  header img{width:32px;height:32px}
+  header h1{font-size:18px;font-weight:600;margin:0;flex:1}
+  header button{min-height:48px;padding:0 14px;border-radius:var(--radius-md);border:1px solid var(--input);background:var(--background);color:var(--foreground);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+  header button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+  main{max-width:1200px;margin:0 auto;padding:24px}
+  h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:32px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .sw{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .sw i{display:block;height:64px;border-bottom:1px solid var(--border)}
+  .sw div{padding:10px 14px}
+  .sw b{font-size:16px;font-weight:600;display:block}
+  .sw small{font-size:16px;color:var(--muted-foreground);display:block}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .card .meta{padding:12px 16px;border-bottom:1px solid var(--border)}
+  .card .meta b{font-weight:600}
+  .card .meta p{margin:2px 0 0;font-size:16px;color:var(--muted-foreground)}
+  .card iframe{display:block;width:100%;border:0;background:var(--background)}
+  .cover iframe{height:288px}
+  .icons{display:flex;flex-wrap:wrap;gap:8px}
+  .icons figure{margin:0;width:96px;padding:12px 6px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+  .icons img{width:28px;height:28px}
+  [data-theme=dark] .icons img.ink{filter:invert(1)}
+  .icons figcaption{font-size:16px;color:var(--muted-foreground)}
+  .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);background:var(--photo-fallback)}
+  .type p{margin:0 0 10px}
+  .type small{display:block;font-size:16px;color:var(--muted-foreground)}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/Logos/wave-mark.svg" alt="">
+  <h1>Swim Club Sign-up — design system</h1>
+  <button id="theme" type="button">Dark</button>
+  <button id="dir" type="button" lang="ar">عربي</button>
+</header>
+<main>
+  <section class="card cover"><iframe data-src="components/Cover/preview.html" title="Cover"></iframe></section>
+
+  <h2>Colour</h2>
+  <div class="grid" id="colors"></div>
+
+  <h2>Type</h2>
+  <div class="card"><div class="meta type" id="type"></div></div>
+
+  <h2>Components</h2>
+  <div class="grid" id="components"></div>
+
+  <h2>Icons</h2>
+  <div class="icons" id="icons"></div>
+
+  <h2>Photography</h2>
+  <div class="photos">
+    <img src="assets/Photography/hero-kid.jpg" alt="Child in goggles in a pool">
+    <img src="assets/Photography/under.jpg" alt="Swimmer gliding underwater">
+    <img src="assets/Photography/butterfly.jpg" alt="Swimmer doing butterfly from above">
+    <img src="assets/Photography/comp.jpg" alt="Swimmer doing breaststroke">
+  </div>
+</main>
+<script>
+const state = { theme: 'light', dir: 'ltr' };
+const q = () => `?theme=${state.theme}&dir=${state.dir}`;
+const frames = () => document.querySelectorAll('iframe[data-src]');
+function refresh() {
+  document.documentElement.dataset.theme = state.theme;
+  frames().forEach(f => f.src = f.dataset.src + q());
+  document.getElementById('theme').textContent = state.theme === 'light' ? 'Dark' : 'Light';
+  document.getElementById('dir').textContent = state.dir === 'ltr' ? 'عربي' : 'EN';
+  renderColors();
+}
+document.getElementById('theme').onclick = () => { state.theme = state.theme === 'light' ? 'dark' : 'light'; refresh(); };
+document.getElementById('dir').onclick = () => { state.dir = state.dir === 'ltr' ? 'rtl' : 'ltr'; refresh(); };
+
+let tokens;
+function renderColors() {
+  if (!tokens) return;
+  const el = document.getElementById('colors');
+  el.replaceChildren(...tokens.color.tokens.map(t => {
+    const v = typeof t.value === 'string' ? t.value : (t.value[state.theme] ?? t.value.light);
+    const d = document.createElement('div'); d.className = 'sw';
+    d.innerHTML = `<i style="background:${v}"></i><div><b>--${t.name}</b><small>${v}</small><small></small></div>`;
+    d.querySelectorAll('small')[1].textContent = t.usage;
+    return d;
+  }));
+}
+fetch('tokens.json').then(r => r.json()).then(j => {
+  tokens = j; renderColors();
+  const type = document.getElementById('type');
+  for (const g of j.type.groups) for (const s of g.styles) {
+    const p = document.createElement('p');
+    p.style.font = `${s.fontWeight} ${s.fontSize}/${s.lineHeight} var(--font-${g.family})`;
+    if (s.letterSpacing) p.style.letterSpacing = s.letterSpacing;
+    if (g.family === 'arabic') p.dir = 'rtl';
+    p.textContent = s.sample;
+    const m = document.createElement('small');
+    m.textContent = `${s.name} · ${s.fontSize}/${s.lineHeight} · ${s.fontWeight} — ${s.usage}`;
+    p.append(m); type.append(p);
+  }
+});
+fetch('components/cards.json').then(r => r.json()).then(cards => {
+  const el = document.getElementById('components');
+  for (const c of cards.filter(c => c.name !== 'Cover')) {
+    const d = document.createElement('section'); d.className = 'card';
+    d.innerHTML = `<div class="meta"><b></b><p></p></div><iframe></iframe>`;
+    d.querySelector('b').textContent = c.name;
+    d.querySelector('p').textContent = c.summary;
+    const f = d.querySelector('iframe');
+    f.dataset.src = `components/${c.name}/preview.html`; f.title = c.name; f.style.height = c.height + 'px';
+    el.append(d);
+  }
+  refresh();
+});
+const icons = ['back','arrow','check','x','plus','bell','clock','phone','pin','medal','group','gift','lock','message','calendar','alert','swap'];
+document.getElementById('icons').append(...icons.map(n => {
+  const f = document.createElement('figure');
+  f.innerHTML = `<img class="ink" src="assets/Icons/${n}.svg" alt=""><figcaption>${n}</figcaption>`;
+  return f;
+}), ...['wave-mark','wave-mark-dark'].map(n => {
+  const f = document.createElement('figure');
+  f.innerHTML = `<img src="assets/Logos/${n}.svg" alt=""><figcaption>${n}</figcaption>`;
+  return f;
+}));
+</script>
+</body>
+</html>

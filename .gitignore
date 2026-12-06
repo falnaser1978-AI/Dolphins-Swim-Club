@@ -1,0 +1,13 @@
+# Secrets and Vercel link
+.env*
+.vercel
+
+# Dependencies and builds
+node_modules
+dist
+
+# Local-only Claude settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
