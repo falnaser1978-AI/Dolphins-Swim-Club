@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowLeftIcon, LogOutIcon, MenuIcon, PhoneIcon, RotateCcwIcon } from "lucide-react"
+import { ArrowLeftIcon, MenuIcon, PhoneIcon, RotateCcwIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
@@ -33,12 +33,10 @@ export function AppHeader({
   title,
   onBack,
   onRestart,
-  onLogout,
 }: {
   title: string
   onBack?: () => void
   onRestart: () => void
-  onLogout: () => void
 }) {
   const { t, lang, setLang } = useT()
   const { theme, setTheme } = useTheme()
@@ -91,10 +89,6 @@ export function AppHeader({
             </MenubarItem>
             <MenubarItem className="min-h-12" onSelect={onRestart}>
               <RotateCcwIcon /> {t.menu.restart}
-            </MenubarItem>
-            <MenubarSeparator />
-            <MenubarItem className="min-h-12" variant="destructive" onSelect={onLogout}>
-              <LogOutIcon /> {t.menu.logout}
             </MenubarItem>
             <MenubarSeparator />
             <p className="px-2 py-1.5 text-base text-muted-foreground">{t.menu.hours}</p>

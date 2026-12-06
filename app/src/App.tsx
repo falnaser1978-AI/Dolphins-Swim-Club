@@ -1,6 +1,4 @@
 import * as React from "react"
-import { toast } from "sonner"
-import { useTheme } from "@/components/theme-provider"
 import { DirectionProvider } from "@/components/ui/direction"
 import { Toaster } from "@/components/ui/sonner"
 import { AppHeader, StepBar } from "@/components/shell"
@@ -41,16 +39,6 @@ export function App() {
     setB(initialBooking())
     window.scrollTo({ top: 0 })
   }
-  const { setTheme } = useTheme()
-  // No accounts yet: logging out forgets everything typed or saved on this device.
-  const logout = () => {
-    restart()
-    setTheme("system")
-    setLang("en")
-    localStorage.removeItem("lang")
-    localStorage.removeItem("theme")
-    toast.success(DICTS.en.menu.loggedOut)
-  }
 
   const titles = [t.seasons.title, t.klass.title, t.children.title, t.discount.title, t.pay.title, t.done.title]
   const props: ScreenProps = { b, set: setB, go }
@@ -63,7 +51,6 @@ export function App() {
             title={b.step === 0 || b.step === 5 ? t.club : titles[b.step]}
             onBack={b.step > 0 && b.step < 5 ? () => go(b.step - 1) : undefined}
             onRestart={restart}
-            onLogout={logout}
           />
           {b.step < 5 ? <StepBar step={b.step} /> : null}
           {/* key re-runs the slide-in on every step */}
